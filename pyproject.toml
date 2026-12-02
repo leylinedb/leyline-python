@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leylinedb"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.28,<1"]
+description = "Python client for the Leyline graph database API."
+license = "Apache-2.0"
+keywords = ["leyline", "leylinedb", "graph-database", "cypher", "serverless"]
+
+[project.urls]
+Repository = "https://github.com/leylinedb/leyline-python"
+Homepage = "https://leylinedb.com"
+Documentation = "https://leylinedb.com/docs/sdk/python/"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"leylinedb" = ["py.typed", "crucible.json", "crucible-model.json", "AGENTS.md"]

@@ -1,0 +1,20 @@
+[
+  "AGENTS.md",
+  "crucible-model.json",
+  "crucible.json",
+  "pyproject.toml",
+  "src/leylinedb/AGENTS.md",
+  "src/leylinedb/__init__.py",
+  "src/leylinedb/auth.py",
+  "src/leylinedb/client.py",
+  "src/leylinedb/crucible-model.json",
+  "src/leylinedb/crucible.json",
+  "src/leylinedb/models.py",
+  "src/leylinedb/policy.py",
+  "src/leylinedb/py.typed",
+  "src/leylinedb/roles.py",
+  "src/leylinedb/runtime.py",
+  "src/leylinedb/stream.py",
+  "src/leylinedb/telemetry.py",
+  "src/leylinedb/timestamp.py"
+]
