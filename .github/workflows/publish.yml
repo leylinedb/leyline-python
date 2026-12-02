@@ -1,0 +1,64 @@
+name: publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - pyproject.toml
+      - src/**
+      - README.md
+      - LICENSE
+      - AGENTS.md
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check whether release version is new
+        id: version
+        run: |
+          if [ ! -f pyproject.toml ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          ver=$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+          if git rev-parse "v$ver" >/dev/null 2>&1; then
+            echo "Tag v$ver already exists; skipping publish."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Build and verify distributions
+        if: steps.version.outputs.skip != 'true'
+        run: |
+          python3 -m pip install --upgrade pip build httpx
+          python3 -m build
+          python3 -m pip install --no-deps dist/*.whl
+          if [ -d tests ]; then
+            python3 -m unittest discover -s tests -p "test_*.py"
+          fi
+      - name: Publish to PyPI via OIDC Trusted Publishing
+        if: steps.version.outputs.skip != 'true'
+        uses: pypa/gh-action-pypi-publish@release/v1
+      - name: Tag and create GitHub Release
+        if: steps.version.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          git tag -a "v$VERSION" -m "Release v$VERSION"
+          git push origin "v$VERSION"
+          gh release create "v$VERSION" --title "v$VERSION" --generate-notes
