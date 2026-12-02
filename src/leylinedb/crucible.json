@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 2,
+  "generator": "crucible",
+  "generatorVersion": "0.10.1",
+  "generatorChanges": 32,
+  "language": "python",
+  "package": "leylinedb",
+  "packageVersion": "0.1.0",
+  "audience": "external",
+  "service": "com.leylinedb#Leyline",
+  "serviceVersion": "2026-09-04",
+  "schemaSha256": "3fad31cfdb952bc3434abc0c367a1c308c6529f73b719298d5ebe52d7c7c253f",
+  "configSha256": "48914de415f3d0c8729bbd1e324757ef91b7b25ee1234a2b5fef9fca8f8cbd93",
+  "contentDigest": "crucible-content-2:sha256:51896bfa43c3fd9011fac5b13102c8cafc0523af04ce4907b1d3b7fe14e147ad"
+}
