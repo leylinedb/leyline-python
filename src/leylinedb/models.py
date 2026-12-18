@@ -6133,7 +6133,7 @@ S3ObjectKey: TypeAlias = str
 class SampleDataset(OpenEnum):
     "The sample datasets a graph can be created from."
     MOVIES = "movies"
-    "A small classic: movies, the people who made them, ACTED_IN and\nDIRECTED relationships with role properties. About 250 nodes —\ninstant, and every tutorial query has an answer."
+    "A small classic: 129 nodes (35 movies and 94 people) and 158 edges\n(ACTED_IN with role properties, and DIRECTED) — instant, and\nevery tutorial query has an answer."
     SOCIAL = "social"
     "A social-network dataset with one million people and approximately\n18 million edges, including follows, ring, and hub relationships."
 
