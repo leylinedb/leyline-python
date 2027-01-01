@@ -18,6 +18,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     environment: release
     steps:
       - uses: actions/checkout@v4
@@ -49,6 +50,14 @@ jobs:
           python3 -m pip install --no-deps dist/*.whl
           if [ -d tests ]; then
             python3 -m unittest discover -s tests -p "test_*.py"
+          fi
+      # The same check as ci.yml, which publishing does not wait for.
+      - name: Verify no internal org leaks
+        if: steps.version.outputs.skip != 'true'
+        run: |
+          if grep -rn "Operation-Leyline" README.md docs pyproject.toml src 2>/dev/null; then
+            echo "::error::Internal organization name leaked into public SDK files"
+            exit 1
           fi
       - name: Publish to PyPI via OIDC Trusted Publishing
         if: steps.version.outputs.skip != 'true'
